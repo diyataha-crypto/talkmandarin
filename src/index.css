@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/*
+ * Self-hosted fonts (Baloo 2 + Nunito, Latin + Latin Extended subsets so
+ * pinyin tone-mark diacritics render correctly). Files live in /public/fonts
+ * and are served locally - no runtime requests to Google Fonts. Both are
+ * variable fonts, so a single file covers the whole weight range.
+ * Chinese characters use the OS's built-in CJK font stack (see --font-cn).
+ */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/baloo2/baloo2-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/baloo2/baloo2-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/nunito/nunito-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/nunito/nunito-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/nunito/nunito-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/nunito/nunito-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  /* ---- Brand palette (TalkMandarin design pack) ---- */
+  --color-tm-red: #e8473f;
+  --color-tm-red-dark: #c0392b;
+  --color-tm-gold: #f5b829;
+  --color-tm-gold-dark: #d99a12;
+  --color-tm-teal: #1fb6a6;
+  --color-tm-teal-dark: #13897d;
+  --color-tm-blue: #3fa0f5;
+  --color-tm-blue-dark: #2b7fd0;
+  --color-tm-green: #58cc5c;
+  --color-tm-green-dark: #46a349;
+  --color-tm-purple: #9b6be3;
+  --color-tm-purple-dark: #7b4fc0;
+
+  --color-tm-bg: #fff8f2;
+  --color-tm-card: #ffffff;
+  --color-tm-pink: #fde7ec;
+  --color-tm-line: #f0e4dc;
+  --color-tm-ink: #3a2e2a;
+  --color-tm-ink-soft: #7a6e69;
+
+  /*
+   * Tone color tokens. Convention: tone 1 = blue, tone 2 = green,
+   * tone 3 = orange, tone 4 = red, neutral = gray. Each value is a
+   * darkened variant of the design pack's tone color, chosen so it
+   * reaches >=4.5:1 contrast against white card backgrounds (WCAG AA
+   * for normal text). Must stay in sync with TONE_HEX in
+   * src/constants/toneColors.ts.
+   */
+  --color-tone-1: #1b6fb0; /* tone 1 - flat, blue */
+  --color-tone-2: #277a39; /* tone 2 - rising, green */
+  --color-tone-3: #b45309; /* tone 3 - dipping/low, orange */
+  --color-tone-4: #c0392b; /* tone 4 - falling, red */
+  --color-tone-neutral: #7a6e69; /* neutral tone, gray */
+
+  /* ---- Type ---- */
+  --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Heiti SC', sans-serif;
+
+  /* ---- Radius ---- */
+  --radius-tm-sm: 14px;
+  --radius-tm-md: 20px;
+  --radius-tm-lg: 28px;
+
+  /*
+   * Chunky "press down" shadows - a hard-edged bottom shadow that
+   * collapses to 0 (with the element translated down by the same
+   * amount) on :active, so buttons feel like physical keys.
+   */
+  --shadow-tm-red: 0 6px 0 var(--color-tm-red-dark);
+  --shadow-tm-gold: 0 6px 0 var(--color-tm-gold-dark);
+  --shadow-tm-teal: 0 6px 0 var(--color-tm-teal-dark);
+  --shadow-tm-green: 0 6px 0 var(--color-tm-green-dark);
+  --shadow-tm-purple: 0 6px 0 var(--color-tm-purple-dark);
+  --shadow-tm-blue: 0 5px 0 var(--color-tm-blue-dark);
+  --shadow-tm-line: 0 4px 0 var(--color-tm-line);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-tm-bg);
+  color: var(--color-tm-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
