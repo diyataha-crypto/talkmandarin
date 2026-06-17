@@ -56,7 +56,7 @@ export function MultipleChoiceCard({
           <PinyinDisplay hanzi={vocab.hanzi} pinyin={vocab.pinyin} meaning="" showMeaning={false} size={settings.fontSizeScale} card />
           <AudioButton
             aria-label={`Play audio for ${vocab.meaning}`}
-            onClick={() => vocab.audio && playAudio(vocab.audio)}
+            onClick={() => playAudio(vocab.hanzi)}
             size="md"
           />
         </div>

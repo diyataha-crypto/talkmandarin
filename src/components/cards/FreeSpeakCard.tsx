@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import type { FreeSpeakCard as FreeSpeakCardData } from '../../data/types';
 import { getVocabById } from '../../data';
 import { PinyinDisplay } from '../shared/PinyinDisplay';
@@ -6,6 +7,7 @@ import { FeedbackState, type FeedbackStatus } from '../shared/FeedbackState';
 import { ContinueButton } from '../shared/ContinueButton';
 import { useSpeechRecognition } from '../../stubs/speechRecognition';
 import { usePersona } from '../../state/PersonaContext';
+import { ATTEMPTED_MESSAGES, UNSUPPORTED_MESSAGE, pickRandom } from '../../constants/feedbackMessages';
 import type { CardComponentProps } from './CardProps';
 
 export function FreeSpeakCard({
@@ -33,6 +35,11 @@ export function FreeSpeakCard({
         ? 'correct'
         : 'idle';
 
+  const message = useMemo(() => {
+    if (!recognition.result) return undefined;
+    return pickRandom(ATTEMPTED_MESSAGES);
+  }, [recognition.result]);
+
   return (
     <div className="flex flex-col items-center gap-6">
       {!settings.simplifiedInstructions && (
@@ -52,18 +59,19 @@ export function FreeSpeakCard({
           ))}
         </div>
       )}
-      <MicButton
-        state={micState}
-        onHoldStart={recognition.start}
-        onHoldEnd={recognition.stop}
-        aria-label="Hold to speak freely"
-        size="xl"
-      />
-      <FeedbackState
-        status={feedbackStatus}
-        message={feedbackStatus === 'correct' ? 'Awesome! Keep practicing.' : undefined}
-      />
-      {recognition.state === 'done' && (
+      {recognition.supported ? (
+        <MicButton
+          state={micState}
+          onHoldStart={recognition.start}
+          onHoldEnd={recognition.stop}
+          aria-label="Hold to speak freely"
+          size="xl"
+        />
+      ) : (
+        <p className="max-w-sm text-center text-sm text-tm-ink-soft">{UNSUPPORTED_MESSAGE}</p>
+      )}
+      <FeedbackState status={feedbackStatus} message={message} />
+      {(recognition.state === 'done' || !recognition.supported) && (
         <ContinueButton onClick={() => onComplete('attempted')} />
       )}
     </div>

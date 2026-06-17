@@ -4,12 +4,34 @@ import type { CardResult } from './components/cards/CardProps';
 import { AuthProvider } from './stubs/auth';
 import { PersonaProvider } from './state/PersonaContext';
 import { SettingsProvider, useSettings } from './state/SettingsContext';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { ProgressProvider, useProgress } from './state/ProgressContext';
+import { VocabListProvider } from './state/VocabListContext';
+import { SrsProvider } from './state/SrsContext';
 import { HomeScreen } from './screens/HomeScreen';
 import { SessionScreen } from './screens/SessionScreen';
 import { CompletionScreen } from './screens/CompletionScreen';
 import { ParentAreaScreen } from './screens/ParentAreaScreen';
+import { FlashcardsScreen } from './screens/FlashcardsScreen';
+import { GrammarScreen } from './screens/GrammarScreen';
+import { ReadingScreen } from './screens/ReadingScreen';
+import { WritingScreen } from './screens/WritingScreen';
+import { ConversationScreen } from './screens/ConversationScreen';
+import { ProgressScreen } from './screens/ProgressScreen';
+import { MyWordsScreen } from './screens/MyWordsScreen';
 
-type View = 'home' | 'session' | 'completion' | 'parent-area';
+type View =
+  | 'home'
+  | 'session'
+  | 'completion'
+  | 'parent-area'
+  | 'flashcards'
+  | 'grammar'
+  | 'reading'
+  | 'writing'
+  | 'conversation'
+  | 'progress'
+  | 'my-words';
 
 interface SessionResult {
   cards: SessionCard[];
@@ -21,6 +43,7 @@ function AppContent() {
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [sessionResult, setSessionResult] = useState<SessionResult | null>(null);
   const { settings } = useSettings();
+  const { recordCardCompletion } = useProgress();
 
   const handleSelectLesson = (lesson: Lesson) => {
     setSelectedLesson(lesson);
@@ -51,6 +74,7 @@ function AppContent() {
         sessionLength={settings.sessionLength}
         onExit={handleBackToHome}
         onComplete={handleSessionComplete}
+        onCardComplete={recordCardCompletion}
       />
     );
   }
@@ -67,21 +91,40 @@ function AppContent() {
     );
   }
 
-  if (view === 'parent-area') {
-    return <ParentAreaScreen onBackToHome={handleBackToHome} />;
-  }
+  if (view === 'parent-area') return <ParentAreaScreen onBackToHome={handleBackToHome} />;
+  if (view === 'flashcards') return <FlashcardsScreen onBack={() => setView('home')} />;
+  if (view === 'grammar') return <GrammarScreen onBack={() => setView('home')} />;
+  if (view === 'reading') return <ReadingScreen onBack={() => setView('home')} />;
+  if (view === 'writing') return <WritingScreen onBack={() => setView('home')} />;
+  if (view === 'conversation') return <ConversationScreen onBack={() => setView('home')} />;
+  if (view === 'progress') return <ProgressScreen onBack={() => setView('home')} />;
+  if (view === 'my-words') return <MyWordsScreen onBack={() => setView('home')} />;
 
-  return <HomeScreen onSelectLesson={handleSelectLesson} onOpenParentArea={() => setView('parent-area')} />;
+  return (
+    <HomeScreen
+      onSelectLesson={handleSelectLesson}
+      onOpenParentArea={() => setView('parent-area')}
+      onNavigate={(v) => setView(v as View)}
+    />
+  );
 }
 
 function App() {
   return (
     <AuthProvider>
-      <SettingsProvider>
-        <PersonaProvider>
-          <AppContent />
-        </PersonaProvider>
-      </SettingsProvider>
+      <LanguageProvider>
+        <SettingsProvider>
+          <PersonaProvider>
+            <ProgressProvider>
+              <VocabListProvider>
+                <SrsProvider>
+                  <AppContent />
+                </SrsProvider>
+              </VocabListProvider>
+            </ProgressProvider>
+          </PersonaProvider>
+        </SettingsProvider>
+      </LanguageProvider>
     </AuthProvider>
   );
 }

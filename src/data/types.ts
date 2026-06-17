@@ -34,7 +34,10 @@ export type VocabCategory =
   | 'animals'
   | 'family'
   | 'food'
-  | 'colors';
+  | 'colors'
+  | 'daily-life'
+  | 'work'
+  | 'travel';
 
 export interface PhraseText {
   hanzi: string;
@@ -52,6 +55,76 @@ export interface VocabItem {
   image?: ImageRef;
   /** Optional example sentence for Free Speak / extended cards. */
   example?: PhraseText;
+  /** Short note on cultural context or usage, shown in flashcards/word lists. */
+  culturalNote?: string;
+}
+
+// --- HSK grading ---
+
+export type HskLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
+// --- Grammar lessons ---
+
+export interface GrammarPoint {
+  id: string;
+  title: string;
+  titleHanzi: string;
+  hskLevel: HskLevel;
+  explanation: string;
+  examples: PhraseText[];
+}
+
+// --- Reading / listening passages ---
+
+export interface ReadingSentence {
+  hanzi: string;
+  pinyin: PinyinSyllable[];
+  translation: string;
+}
+
+export interface ComprehensionQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+}
+
+export interface ReadingPassage {
+  id: string;
+  title: string;
+  titleHanzi: string;
+  hskLevel: HskLevel;
+  sentences: ReadingSentence[];
+  comprehensionQuestions: ComprehensionQuestion[];
+}
+
+// --- Conversation practice (scripted dialogues) ---
+
+export interface DialogueLine {
+  speaker: 'npc' | 'user';
+  hanzi: string;
+  pinyin: PinyinSyllable[];
+  meaning: string;
+}
+
+export interface DialogueChoice {
+  line: DialogueLine;
+  nextNodeId: string | null;
+}
+
+export interface DialogueNode {
+  id: string;
+  npcLine: DialogueLine;
+  /** Empty/absent choices marks the end of the dialogue. */
+  choices: DialogueChoice[];
+}
+
+export interface Dialogue {
+  id: string;
+  title: string;
+  titleHanzi: string;
+  description: string;
+  startNodeId: string;
+  nodes: DialogueNode[];
 }
 
 // --- Session cards (discriminated union) ---
@@ -63,7 +136,8 @@ export type CardType =
   | 'true-false'
   | 'multiple-choice-meaning'
   | 'multiple-choice-image'
-  | 'tap-to-pair';
+  | 'tap-to-pair'
+  | 'pinyin-type';
 
 interface BaseCard {
   id: string;
@@ -115,6 +189,11 @@ export interface TapToPairCard extends BaseCard {
   pairMode: 'hanzi-meaning' | 'hanzi-image';
 }
 
+export interface PinyinTypeCard extends BaseCard {
+  type: 'pinyin-type';
+  vocabId: string;
+}
+
 export type SessionCard =
   | ListenRepeatCard
   | SpeakPhraseCard
@@ -122,7 +201,18 @@ export type SessionCard =
   | TrueFalseCard
   | MultipleChoiceMeaningCard
   | MultipleChoiceImageCard
-  | TapToPairCard;
+  | TapToPairCard
+  | PinyinTypeCard;
+
+// --- Vocabulary topics (for flashcards / spaced repetition) ---
+
+export interface VocabTopic {
+  id: string;
+  title: string;
+  titleHanzi: string;
+  description: string;
+  vocab: VocabItem[];
+}
 
 // --- Lesson / Unit ---
 

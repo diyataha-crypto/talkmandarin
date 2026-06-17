@@ -11,6 +11,7 @@ export interface AppSettings {
   sessionLength: number;
   soundEnabled: boolean;
   reducedMotion: boolean;
+  dailyReminderEnabled: boolean;
 }
 
 /** Sentinel session length representing "all cards in the lesson". */
@@ -28,6 +29,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   sessionLength: 8,
   soundEnabled: true,
   reducedMotion: false,
+  dailyReminderEnabled: false,
 };
 
 const STORAGE_KEY = 'talkmandarin.settings';
@@ -37,6 +39,7 @@ interface SettingsContextValue {
   setSessionLength: (value: number) => void;
   setSoundEnabled: (value: boolean) => void;
   setReducedMotion: (value: boolean) => void;
+  setDailyReminderEnabled: (value: boolean) => void;
 }
 
 const SettingsContext = createContext<SettingsContextValue | undefined>(undefined);
@@ -65,10 +68,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const setSessionLength = useCallback((value: number) => update({ sessionLength: value }), [update]);
   const setSoundEnabled = useCallback((value: boolean) => update({ soundEnabled: value }), [update]);
   const setReducedMotion = useCallback((value: boolean) => update({ reducedMotion: value }), [update]);
+  const setDailyReminderEnabled = useCallback((value: boolean) => update({ dailyReminderEnabled: value }), [update]);
 
   const value = useMemo<SettingsContextValue>(
-    () => ({ settings, setSessionLength, setSoundEnabled, setReducedMotion }),
-    [settings, setSessionLength, setSoundEnabled, setReducedMotion],
+    () => ({ settings, setSessionLength, setSoundEnabled, setReducedMotion, setDailyReminderEnabled }),
+    [settings, setSessionLength, setSoundEnabled, setReducedMotion, setDailyReminderEnabled],
   );
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;

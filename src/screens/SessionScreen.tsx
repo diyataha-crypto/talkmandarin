@@ -10,12 +10,13 @@ interface SessionScreenProps {
   sessionLength: number;
   onExit: () => void;
   onComplete: (cards: SessionCard[], results: Record<string, CardResult>) => void;
+  onCardComplete?: (result: CardResult) => void;
 }
 
-export function SessionScreen({ lesson, sessionLength, onExit, onComplete }: SessionScreenProps) {
+export function SessionScreen({ lesson, sessionLength, onExit, onComplete, onCardComplete }: SessionScreenProps) {
   return (
     <SessionProvider lesson={lesson} sessionLength={sessionLength}>
-      <SessionContent onExit={onExit} onComplete={onComplete} />
+      <SessionContent onExit={onExit} onComplete={onComplete} onCardComplete={onCardComplete} />
     </SessionProvider>
   );
 }
@@ -23,9 +24,11 @@ export function SessionScreen({ lesson, sessionLength, onExit, onComplete }: Ses
 function SessionContent({
   onExit,
   onComplete,
+  onCardComplete,
 }: {
   onExit: () => void;
   onComplete: (cards: SessionCard[], results: Record<string, CardResult>) => void;
+  onCardComplete?: (result: CardResult) => void;
 }) {
   const { lesson, cards, currentCardIndex, currentCard, results, isComplete, recordResult, goToNextCard } =
     useSession();
@@ -41,6 +44,7 @@ function SessionContent({
   const handleCardComplete = (result: CardResult) => {
     recordResult(currentCard.id, result);
     goToNextCard();
+    onCardComplete?.(result);
   };
 
   return (

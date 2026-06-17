@@ -7,6 +7,7 @@ import { FreeSpeakCard } from './FreeSpeakCard';
 import { TrueFalseCard } from './TrueFalseCard';
 import { MultipleChoiceCard } from './MultipleChoiceCard';
 import { TapToPairCard } from './TapToPairCard';
+import { PinyinTypeCard } from './PinyinTypeCard';
 
 /**
  * Maps each card type to its component. Typed as `any` on the value side
@@ -23,6 +24,7 @@ export const CARD_COMPONENTS: Record<CardType, ComponentType<CardComponentProps<
   'multiple-choice-meaning': MultipleChoiceCard,
   'multiple-choice-image': MultipleChoiceCard,
   'tap-to-pair': TapToPairCard,
+  'pinyin-type': PinyinTypeCard,
 };
 
 export type { CardComponentProps, CardResult } from './CardProps';

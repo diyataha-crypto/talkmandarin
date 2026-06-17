@@ -23,7 +23,7 @@ export default defineConfig([
     // Context/provider modules intentionally colocate their hook and
     // constants with the provider component - Fast Refresh may reload
     // these on edit, which is an acceptable tradeoff for this app.
-    files: ['src/state/**/*.tsx', 'src/stubs/**/*.tsx'],
+    files: ['src/state/**/*.tsx', 'src/stubs/**/*.tsx', 'src/i18n/**/*.tsx'],
     rules: {
       'react-refresh/only-export-components': 'off',
     },
